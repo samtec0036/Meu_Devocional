@@ -1,0 +1,204 @@
+.editor {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--white);
+}
+
+.editor-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.editor-empty-inner { text-align: center; }
+.editor-empty-icon { font-size: 48px; margin-bottom: 16px; opacity: 0.15; }
+.editor-empty-inner p { font-size: 13px; color: var(--gray-500); }
+
+/* ── TITLE BAR ── */
+.editor-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+  border-bottom: var(--border);
+  flex-shrink: 0;
+}
+
+.editor-title { flex: 1; font-size: 17px; font-weight: 600; }
+.editor-title::placeholder { color: var(--gray-300); }
+
+.editor-status { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+
+.status-saved { font-family: var(--font-mono); font-size: 10px; color: var(--gray-500); letter-spacing: 0.05em; }
+.status-pending { font-family: var(--font-mono); font-size: 10px; color: var(--gray-700); letter-spacing: 0.05em; }
+
+.btn-save {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 5px 14px;
+  background: transparent;
+  color: var(--black);
+  border: var(--border);
+  transition: all 0.15s;
+}
+
+.btn-save:hover { background: var(--black); color: var(--white); }
+
+/* ── FORMAT BAR ── */
+.editor-format-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 20px;
+  border-bottom: var(--border);
+  flex-shrink: 0;
+  background: var(--gray-100);
+}
+
+.tb-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--gray-300);
+  margin: 0 4px;
+}
+
+.tb-btn {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--gray-700);
+  border-radius: 2px;
+  transition: all 0.12s;
+  border: 1px solid transparent;
+}
+
+.tb-btn:hover { background: var(--gray-200); color: var(--black); }
+
+.tb-btn.active {
+  background: var(--black);
+  color: var(--white);
+  border-color: var(--black);
+}
+
+.tb-chevron { font-size: 9px; opacity: 0.6; }
+
+/* ── DROPDOWN ── */
+.tb-dropdown { position: relative; }
+
+.tb-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  background: var(--white);
+  border: var(--border);
+  z-index: 100;
+  min-width: 110px;
+  box-shadow: 2px 2px 0 var(--black);
+}
+
+.tb-menu-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 7px 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--gray-700);
+  border-bottom: 1px solid var(--gray-200);
+  transition: all 0.1s;
+}
+
+.tb-menu-item:last-child { border-bottom: none; }
+.tb-menu-item:hover { background: var(--gray-100); color: var(--black); }
+.tb-menu-item.active { background: var(--black); color: var(--white); }
+
+/* ── EDITOR BODY ── */
+.editor-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+}
+
+.editor-body .tiptap {
+  min-height: 100%;
+  padding: 24px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--black);
+  outline: none;
+}
+
+.editor-body .tiptap p { margin-bottom: 0.6em; }
+.editor-body .tiptap p:last-child { margin-bottom: 0; }
+
+.editor-body .tiptap h1 {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  margin-top: 4px;
+  line-height: 1.3;
+}
+
+.editor-body .tiptap h2 {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  margin-top: 4px;
+}
+
+.editor-body .tiptap h3 {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.editor-body .tiptap strong { font-weight: 700; }
+.editor-body .tiptap em { font-style: italic; }
+
+.editor-body .tiptap ul {
+  padding-left: 20px;
+  margin-bottom: 0.6em;
+  list-style: disc;
+}
+
+.editor-body .tiptap ol {
+  padding-left: 20px;
+  margin-bottom: 0.6em;
+  list-style: decimal;
+}
+
+.editor-body .tiptap li { margin-bottom: 2px; }
+
+.editor-body .tiptap .is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: var(--gray-300);
+  pointer-events: none;
+  float: left;
+  height: 0;
+}
+
+/* ── FOOTER ── */
+.editor-footer {
+  padding: 8px 24px;
+  border-top: var(--border);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--gray-500);
+  letter-spacing: 0.05em;
+  background: var(--gray-100);
+  flex-shrink: 0;
+}

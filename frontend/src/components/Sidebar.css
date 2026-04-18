@@ -1,0 +1,116 @@
+.sidebar {
+  width: 220px;
+  min-width: 220px;
+  border-right: var(--border);
+  display: flex;
+  flex-direction: column;
+  background: var(--black);
+  color: var(--white);
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sidebar-logo {
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid #222;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.logo-text {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--white);
+}
+
+.logo-sub {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: #666;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 16px 0;
+  overflow-y: auto;
+}
+
+.nav-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  color: #444;
+  padding: 0 20px 12px;
+}
+
+.folder-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  text-align: left;
+  color: #aaa;
+  transition: all 0.15s;
+  border-left: 3px solid transparent;
+}
+
+.folder-item:hover {
+  background: #111;
+  color: var(--white);
+}
+
+.folder-item.active {
+  background: #111;
+  color: var(--white);
+  border-left-color: var(--white);
+}
+
+.folder-icon {
+  font-size: 8px;
+  flex-shrink: 0;
+  color: #555;
+}
+
+.folder-item.active .folder-icon { color: var(--white); }
+
+.folder-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.folder-name {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.folder-counts {
+  font-size: 10px;
+  color: #555;
+  font-family: var(--font-mono);
+}
+
+.folder-item.active .folder-counts { color: #888; }
+
+.sidebar-footer {
+  padding: 14px 20px;
+  border-top: 1px solid #222;
+}
+
+.footer-line {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #333;
+  letter-spacing: 0.1em;
+}

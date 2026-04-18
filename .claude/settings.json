@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -Command \"cd 'c:\\\\EU MESMO\\\\PLX'; node server.js\")",
+      "Bash(/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -Command \"cd 'c:\\\\EU MESMO\\\\PLX'; npx vite --port 3036\")",
+      "Bash(/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -Command \"Start-Sleep 5; Get-Content 'C:\\\\Users\\\\SamueldaSilvaSantos\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--EU-MESMO-PLX\\\\98eede5a-c252-423f-8328-bd1a563b3870\\\\tasks\\\\bpx8n4pi3.output'\")",
+      "Bash(/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -Command \"cd 'c:\\\\EU MESMO\\\\PLX'; npm install @tiptap/react @tiptap/starter-kit @tiptap/extension-heading @tiptap/extension-bullet-list @tiptap/extension-ordered-list\")",
+      "Bash(/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -Command \"while \\(!\\(Test-Path 'c:\\\\EU MESMO\\\\PLX\\\\node_modules\\\\@tiptap\\\\react'\\)\\) { Start-Sleep 3 }; Write-Host 'tiptap pronto'\")",
+      "Bash(/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -Command \"Get-NetTCPConnection -LocalPort 3036,3037 -ErrorAction SilentlyContinue | Select-Object LocalPort,State\")",
+      "Bash(/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -Command \"cd 'c:\\\\EU MESMO\\\\PLX'; git init; git add .; git commit -m 'PLX - sistema de anotacoes com Supabase'; git branch -M main; git remote add origin https://github.com/samtec0036/Meu_Devocional.git; git push -u origin main 2>&1\")"
+    ]
+  }
+}
